@@ -1,0 +1,15 @@
+@if(productResource.isLoading()){
+  <div>
+    <span class="loadin loading-spinner loading-lg"> </span>
+  </div>
+}
+@if(productResource.hasValue()){
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <p>Imagenes</p>
+    <div class="text-2xl font-medium">
+      <h2>{{productResource.value().title}}</h2>
+      <div class="divider"></div>
+      <p class="font-light text-lg">{{productResource.value().description}}</p>
+    </div>
+  </div>
+}
