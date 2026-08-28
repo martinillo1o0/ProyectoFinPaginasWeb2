@@ -1,4 +1,4 @@
-# Proyecto Final - Teslo Shop
+# Proyecto Final - Marti Shop
 
 Proyecto web de una tienda de ropa desarrollado como proyecto final de la materia de desarrollo web.
 
