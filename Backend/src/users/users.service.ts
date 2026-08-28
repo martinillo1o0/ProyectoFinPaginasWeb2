@@ -2,6 +2,7 @@ import {
   BadRequestException,
   Injectable,
   InternalServerErrorException,
+  NotFoundException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
@@ -47,6 +48,17 @@ export class UsersService {
     take: limit,
     skip: offset,
   });
+}
+async findOneById(id: string) {
+  const user = await this.userRepository.findOneBy({ id });
+
+  if (!user) {
+    throw new NotFoundException(
+      `Usuario con id ${id} no encontrado`,
+    );
+  }
+
+  return user;
 }
 
   async findOneByEmailWithPassword(email: string) {
